@@ -42,8 +42,10 @@ begin
     declare v_status varchar(20);
     
     start transaction;    -- đặt ở đây vì ko thể khai báo biến trong transaction
+
     select stock, price into v_stock, v_price from Products
     where product_id = p_product_id;
+
     if v_stock < p_quantity then        -- if tồn kho < số lượng mua
 		rollback;                       -- trả về nguyên trạng và báo lỗi
 		signal sqlstate '45000'
@@ -54,6 +56,7 @@ begin
     
     select balance, status into v_balance, v_status from Wallets
     where patient_id = p_patient_id;
+
     if v_balance < v_total_price then        -- tương tự nếu số dư ví < tổng tiền rollback và báo lỗi
 		rollback;
 		signal sqlstate '45000'
