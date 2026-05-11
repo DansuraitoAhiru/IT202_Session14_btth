@@ -92,5 +92,3 @@ call ProcessEquipmentPurchase(2, 2, 10);
 
 -- ví inactive
 call ProcessEquipmentPurchase(3, 1, 1);
-
-drop procedure ProcessEquipmentPurchase;
